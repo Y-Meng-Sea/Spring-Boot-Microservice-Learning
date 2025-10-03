@@ -1,0 +1,30 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: ORDER-SERVICE
+
+  config:
+    import: configserver:http://localhost:9296
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db
+    password: password
+    username: postgres
+
+
+
+#eureka:
+#  instance:
+#    prefer-ip-address: true
+#  client:
+#    fetch-registry: true
+#    register-with-eureka: true
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka
+
